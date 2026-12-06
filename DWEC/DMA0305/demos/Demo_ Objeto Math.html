@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!-- saved from url=(0096)https://aulavirtual-fpdrioja.larioja.org/pluginfile.php/45779/mod_resource/content/15/index.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<title>Demo: Objeto Math</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+	<style>
+            .flipX video::-webkit-media-text-track-display {
+                transform: matrix(-1, 0, 0, 1, 0, 0) !important;
+            }
+            .flipXY video::-webkit-media-text-track-display {
+                transform: matrix(-1, 0, 0, -1, 0, 0) !important;
+            }
+            .flipXYX video::-webkit-media-text-track-display {
+                transform: matrix(1, 0, 0, -1, 0, 0) !important;
+            }</style><style>
+            @keyframes blinkWarning {
+                0% { color: red; }
+                100% { color: white; }
+            }
+            @-webkit-keyframes blinkWarning {
+                0% { color: red; }
+                100% { color: white; }
+            }
+            .blinkWarning {
+                -webkit-animation: blinkWarning 1s linear infinite;
+                -moz-animation: blinkWarning 1s linear infinite;
+                animation: blinkWarning 1s linear infinite;
+            }</style></head>
+	<body>
+		<h2>Demo: Objeto Math</h2>
+		<p id="demo"><p><b>Math.E:</b> 2.718281828459045</p><p><b>Math.PI:</b> 3.141592653589793</p><p><b>Math.SQRT2:</b> 1.4142135623730951</p><p><b>Math.SQRT1_2:</b> 0.7071067811865476</p><p><b>Math.LN2:</b> 0.6931471805599453</p><p><b>Math.LN10:</b> 2.302585092994046</p><p><b>Math.LOG2E:</b> 1.4426950408889634</p><p><b>Math.Log10E:</b> 0.4342944819032518</p><p><b>Math.round(4.9):</b> 5</p><p><b>Math.round(4.4:</b> 4</p><p><b>Math.round(4.2):</b> 4</p><p><b>Math.round(-4.2):</b> -4</p><p><b>Math.ceil(4.9):</b> 5</p><p><b>Math.ceil(4.4:</b> 5</p><p><b>Math.ceil(4.2):</b> 5</p><p><b>Math.ceil(-4.2):</b> -4</p><p><b>Math.floor(4.9):</b> 4</p><p><b>Math.floor(4.4:</b> 4</p><p><b>Math.floor(4.2):</b> 4</p><p><b>Math.floor(-4.2):</b> -5</p><p><b>Math.trunc(4.9):</b> 4</p><p><b>Math.trunc(4.4:</b> 4</p><p><b>Math.trunc(4.2):</b> 4</p><p><b>Math.trunc(-4.2):</b> -4</p><p><b>Math.sign(-4)</b> -1</p><p><b>Math.sign(0)</b> 0</p><p><b>Math.sign(4):</b> 1</p><p><b>Math.pow(8, 2):</b> 64</p><p><b>Math.sqrt(64):</b> 8</p><p><b>Math.abs(-4.7):</b> 4.7</p><p><b>Math.pow(8, 2):</b> 64</p><p><b>Math.sqrt(64):</b> 8</p><p><b>Math.abs(-4.7):</b> 4.7</p><p><b>Math.sin(90 * Math.PI / 180):</b> 1</p><p><b>Math.cos(0 * Math.PI / 180):</b> 1</p><p><b>Math.random():</b> 0.19867000186234796</p></p>
+		<script>
+		document.getElementById("demo").innerHTML = 
+		"<p><b>Math.E:</b> " + Math.E + "</p>" +
+		"<p><b>Math.PI:</b> " + Math.PI + "</p>" +
+		"<p><b>Math.SQRT2:</b> " + Math.SQRT2 + "</p>" +
+		"<p><b>Math.SQRT1_2:</b> " + Math.SQRT1_2 + "</p>" +
+		"<p><b>Math.LN2:</b> " + Math.LN2 + "</p>" +
+		"<p><b>Math.LN10:</b> " + Math.LN10 + "</p>" +
+		"<p><b>Math.LOG2E:</b> " + Math.LOG2E + "</p>" +
+		"<p><b>Math.Log10E:</b> " + Math.LOG10E + "</p>"+
+		"<p><b>Math.round(4.9):</b> " + Math.round(4.9) + "</p>"+
+		"<p><b>Math.round(4.4:</b> " + Math.round(4.4) + "</p>"+
+		"<p><b>Math.round(4.2):</b> " + Math.round(4.2) + "</p>"+
+		"<p><b>Math.round(-4.2):</b> " + Math.round(-4.2) + "</p>"+
+		"<p><b>Math.ceil(4.9):</b> " + Math.ceil(4.9) + "</p>"+
+		"<p><b>Math.ceil(4.4:</b> " + Math.ceil(4.4) + "</p>"+
+		"<p><b>Math.ceil(4.2):</b> " + Math.ceil(4.2) + "</p>"+
+		"<p><b>Math.ceil(-4.2):</b> " + Math.ceil(-4.2) + "</p>"+
+		"<p><b>Math.floor(4.9):</b> " + Math.floor(4.9) + "</p>"+
+		"<p><b>Math.floor(4.4:</b> " + Math.floor(4.4) + "</p>"+
+		"<p><b>Math.floor(4.2):</b> " + Math.floor(4.2) + "</p>"+
+		"<p><b>Math.floor(-4.2):</b> " + Math.floor(-4.2) + "</p>"+
+		"<p><b>Math.trunc(4.9):</b> " + Math.trunc(4.9) + "</p>"+
+		"<p><b>Math.trunc(4.4:</b> " + Math.trunc(4.4) + "</p>"+
+		"<p><b>Math.trunc(4.2):</b> " + Math.trunc(4.2) + "</p>"+
+		"<p><b>Math.trunc(-4.2):</b> " + Math.trunc(-4.2) + "</p>"+
+		"<p><b>Math.sign(-4)</b> " + Math.sign(-4) + "</p>"+
+		"<p><b>Math.sign(0)</b> " + Math.sign(0) + "</p>"+
+		"<p><b>Math.sign(4):</b> " + Math.sign(4) + "</p>"+
+		"<p><b>Math.pow(8, 2):</b> " + Math.pow(8, 2) + "</p>"+
+		"<p><b>Math.sqrt(64):</b> " + Math.sqrt(64) + "</p>"+
+		"<p><b>Math.abs(-4.7):</b> " + Math.abs(-4.7) + "</p>"+
+		"<p><b>Math.pow(8, 2):</b> " + Math.pow(8, 2) + "</p>"+
+		"<p><b>Math.sqrt(64):</b> " + Math.sqrt(64) + "</p>"+
+		"<p><b>Math.abs(-4.7):</b> " + Math.abs(-4.7) + "</p>"+
+		"<p><b>Math.sin(90 * Math.PI / 180):</b> " +Math.sin(90 * Math.PI / 180) + "</p>"+
+		"<p><b>Math.cos(0 * Math.PI / 180):</b> " + Math.cos(0 * Math.PI / 180) + "</p>"+
+		"<p><b>Math.random():</b> " + Math.random() + "</p>";
+		</script>
+	
+</body><style class="stylus">:root {
+  --custom-thumb-color: rgba(79, 140, 201, .7);
+  --custom-track-color: rgba(0, 0, 0, 0);
+  --custom-width: auto;
+  --custom-thumb-color-hover: rgb(79, 140, 201);
+  --custom-track-color-hover: rgba(0, 0, 0, 0);
+  --webkit-scrollbar-width-height: 6px;
+  --webkit-scrollbar-border-radius: 0px;
+  --workaround-gh-scrollbars: 0;
+}
+*:not(select) {
+  scrollbar-color: var(--custom-thumb-color) var(--custom-track-color) !important;
+  scrollbar-width: var(--custom-width) !important;
+}
+/* Chrome and derivatives*/
+::-webkit-scrollbar {
+  max-width: var(--webkit-scrollbar-width-height) !important;
+  max-height: var(--webkit-scrollbar-width-height) !important;
+  background: var(--custom-track-color) !important;
+}
+::-webkit-scrollbar-corner,
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-track-piece {
+  background: var(--custom-track-color) !important;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--custom-thumb-color) !important;
+  border-radius: var(--webkit-scrollbar-border-radius) !important;
+}
+::-webkit-scrollbar-corner:hover,
+::-webkit-scrollbar-track:hover,
+::-webkit-scrollbar-track-piece:hover {
+  background: var(--custom-track-color-hover) !important;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--custom-thumb-color-hover) !important;
+}</style></html>
