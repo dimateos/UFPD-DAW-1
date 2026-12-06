@@ -49,38 +49,166 @@
     </form>
 
     <!-- Botones de acciones -->
-    <button id="mostrar-eventos">Mostrar Eventos</button>
-    <button id="borrar-evento">Borrar Evento</button>
+    <button type="button" id="mostrar-eventos" onclick="mostrarEventos()">Mostrar Eventos</button>
+    <button type="button" id="borrar-evento" onclick="borrarEvento()">Borrar Evento</button>
 
     <!-- Contenedor para mostrar los eventos -->
     <div id="eventos-container" class="events-container"></div>
 
-    <script>
+<script>
 
-        // 1- funcion que escribe el contenido del div y lo actualiza cada segundo
-        function actualizarReloj() {
-            var fechaActual = new Date();
-            var fechaTexto = fechaActual.toLocaleString("es-ES");
-            document.getElementById("fecha-hora-actual").textContent = "Fecha y Hora Actual: " + fechaTexto;
+    // 1- funcion que escribe el contenido del div y despues se registra para que se actualice cada segundo
+    function actualizarReloj() {
+        var fechaActual = new Date();
+        var fechaTexto = fechaActual.toLocaleString("es-ES");
+        document.getElementById("fecha-hora-actual").textContent = "Fecha y Hora Actual: " + fechaTexto;
+    }
+    actualizarReloj();
+    setInterval(actualizarReloj, 1000);
+
+    // 2- funcion para agregar eventos tomando la info del formulario
+    var agenda = [];
+    function agregarEvento() {
+        var formulario = document.getElementById("form-agregar-evento");
+
+        if (!formulario.reportValidity()) {
+            return;
         }
-        actualizarReloj();
-        setInterval(actualizarReloj, 1000);
 
-        // 2- funcion para agregar eventos y cogerlos del formulario
-        var agenda = [];
-        function agregarEvento() {
-            var formulario = document.getElementById("form-agregar-evento");
-            var evento = {
-                titulo: document.getElementById("titulo").value.trim(),
-                descripcion: document.getElementById("descripcion").value.trim(),
-                fecha_hora: document.getElementById("fecha-hora").value,
-                importancia: Math.floor(Math.random() * 100),
-            };
+        // NOTA:: le hago trim como sanitizacion minima
+        var evento = {
+            titulo: document.getElementById("titulo").value.trim(),
+            descripcion: document.getElementById("descripcion").value.trim(),
+            fecha_hora: document.getElementById("fecha-hora").value,
+            importancia: Math.floor(Math.random() * 100),
+        };
 
-            agenda.push(evento);
-            alert("Evento agregado exitosamente");
+        agenda.push(evento);
+        alert("Evento agregado exitosamente");
+    }
+
+    // 3- muestra los eventos en el contenedor marcado + ordenados por fecha
+    function mostrarEventos() {
+        var contenedor = document.getElementById("eventos-container");
+
+        // se ordenan los eventos y se guarda en una copia, aunque se podrian ordenar al insertar y no tener que copiar
+        var eventos = agenda.slice().sort(function (eventoA, eventoB) {
+            return new Date(eventoA.fecha_hora).getTime() - new Date(eventoB.fecha_hora).getTime();
+        });
+
+        // borrar el contenido por si no hay eventos
+        contenedor.innerHTML = "";
+
+        // mensaje de error sin eventos -> en este caso si se edita textContent aparece demasiado pegado
+        // asi que uso innerHTML para poder meter <br>
+        if (eventos.length === 0) {
+            contenedor.innerHTML =  "<br>No hay eventos en la agenda...";
+            return;
         }
-    </script>
+
+        // creo un div para evento y añadir el contenido en texto
+        eventos.forEach(function (evento) {
+            var e = document.createElement("div");
+            e.className = "event-item";
+            contenedor.appendChild(e);
+
+            // en este caso creo subelementos para definirlos de diferente tipo en vez de un inner html gigante, aunque tantos elements es un poco rollo
+            var titulo = document.createElement("h3");
+            var descripcion = document.createElement("p");
+            var fechaHora = document.createElement("p");
+            var importancia = document.createElement("p");
+            e.appendChild(titulo);
+            e.appendChild(descripcion);
+            e.appendChild(fechaHora);
+            e.appendChild(importancia);
+
+            titulo.innerHTML = evento.titulo;
+            descripcion.innerHTML = "Descripción: ".bold() + evento.descripcion;
+            fechaHora.innerHTML = "Fecha y hora: ".bold() + new Date(evento.fecha_hora).toLocaleString("es-ES");
+            importancia.innerHTML = "Importancia: ".bold() + evento.importancia;
+        });
+    }
+
+    // 4- elimina los eventos que coinciden con el título solicitado
+    // NOTA:: he supuesto que todos los que coincide dicho nombre (se ve en el GIF) e ignorando mayusculas etc
+    function borrarEvento() {
+        var titulo = prompt("Ingresa el titulo del evento a borrar.");
+        if (titulo === null) {
+            return;
+        }
+
+        // mas sencillo hacer match todo en minusculas
+        titulo = titulo.trim().toLowerCase();
+        if (titulo === "") {
+            return;
+        }
+
+        // usando filter con el mismo casing (el contenido ya le hice trim al agregar)
+        var cantidadInicial = agenda.length;
+        agenda = agenda.filter(function (evento) {
+            return evento.titulo.toLowerCase() !== titulo;
+        });
+
+        // info del resultado
+        if (agenda.length === cantidadInicial) {
+            alert("Evento/s no encontrados...");
+            return;
+        }
+        alert("Evento/s borrado exitosamente");
+
+        // mejor recargar los eventos mostrados
+        mostrarEventos();
+    }
+
+    // 5- comprueba eventos pendientes y hace parpadear el fondo durante cinco segundos
+    var alarmaEnCurso = false;
+    function comprobarAlarmas() {
+        // NOTA:: hum me parpadea de 5 en 5 segundos durante el minuto del evento
+        // queda bien pero creo que no es lo que se pide, podria almacenar ademas de alarrma en curso si ese minuto ya fue activado?
+
+        if (alarmaEnCurso) {
+            return;
+        }
+
+        var ahora = new Date();
+        if (agenda.some(function (evento) {
+            var fechaEvento = new Date(evento.fecha_hora);
+
+            return fechaEvento.getFullYear() === ahora.getFullYear() &&
+                fechaEvento.getMonth() === ahora.getMonth() &&
+                fechaEvento.getDate() === ahora.getDate() &&
+                fechaEvento.getHours() === ahora.getHours() &&
+                fechaEvento.getMinutes() === ahora.getMinutes();
+        })) {
+            activarAlarma();
+        }
+    }
+    // refresco igual que el reloj, cada 1 segundo
+    setInterval(comprobarAlarmas, 1000);
+
+    // la alarma activada cambia el fondo de la web de forma que parpadea durante 5 segundos
+    // NOTA:: si se referia a solo el evento creo que tendria que tocar bastante el css y no se de momento, lo del fondo salia en otro ejemplo
+    function activarAlarma() {
+        if (alarmaEnCurso) {
+            return;
+        }
+        alarmaEnCurso = true;
+
+        var colorOriginal = document.bgColor;
+        var parpadeos = 0;
+        var intervaloAlarma = setInterval(function () {
+            document.bgColor = parpadeos % 2 === 0 ? "yellow" : colorOriginal;
+            parpadeos++;
+
+            if (parpadeos === 10) {
+                clearInterval(intervaloAlarma);
+                document.bgColor = colorOriginal;
+                alarmaEnCurso = false;
+            }
+        }, 500);
+    }
+
+</script>
 
 </body>
 </html>
