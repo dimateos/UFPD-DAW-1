@@ -45,7 +45,7 @@
         <label for="fecha-hora">Fecha y hora:</label>
         <input type="datetime-local" id="fecha-hora" required><br><br>
 
-        <button type="submit">Añadir Evento</button>
+        <button type="button" onclick="agregarEvento()">Añadir Evento</button>
     </form>
 
     <!-- Botones de acciones -->
@@ -55,7 +55,32 @@
     <!-- Contenedor para mostrar los eventos -->
     <div id="eventos-container" class="events-container"></div>
 
+    <script>
 
+        // 1- funcion que escribe el contenido del div y lo actualiza cada segundo
+        function actualizarReloj() {
+            var fechaActual = new Date();
+            var fechaTexto = fechaActual.toLocaleString("es-ES");
+            document.getElementById("fecha-hora-actual").textContent = "Fecha y Hora Actual: " + fechaTexto;
+        }
+        actualizarReloj();
+        setInterval(actualizarReloj, 1000);
+
+        // 2- funcion para agregar eventos y cogerlos del formulario
+        var agenda = [];
+        function agregarEvento() {
+            var formulario = document.getElementById("form-agregar-evento");
+            var evento = {
+                titulo: document.getElementById("titulo").value.trim(),
+                descripcion: document.getElementById("descripcion").value.trim(),
+                fecha_hora: document.getElementById("fecha-hora").value,
+                importancia: Math.floor(Math.random() * 100),
+            };
+
+            agenda.push(evento);
+            alert("Evento agregado exitosamente");
+        }
+    </script>
 
 </body>
 </html>

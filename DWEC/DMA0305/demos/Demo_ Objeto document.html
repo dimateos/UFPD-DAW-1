@@ -1,79 +1,28 @@
 <!DOCTYPE html>
 <!-- saved from url=(0096)https://aulavirtual-fpdrioja.larioja.org/pluginfile.php/45775/mod_resource/content/14/index.html -->
 <html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-		<title>Demo: Objeto document</title>
-		<meta name="viewport" content="width=device-width, initial-scale=1">
-	<style>
-            .flipX video::-webkit-media-text-track-display {
-                transform: matrix(-1, 0, 0, 1, 0, 0) !important;
-            }
-            .flipXY video::-webkit-media-text-track-display {
-                transform: matrix(-1, 0, 0, -1, 0, 0) !important;
-            }
-            .flipXYX video::-webkit-media-text-track-display {
-                transform: matrix(1, 0, 0, -1, 0, 0) !important;
-            }</style><style>
-            @keyframes blinkWarning {
-                0% { color: red; }
-                100% { color: white; }
-            }
-            @-webkit-keyframes blinkWarning {
-                0% { color: red; }
-                100% { color: white; }
-            }
-            .blinkWarning {
-                -webkit-animation: blinkWarning 1s linear infinite;
-                -moz-animation: blinkWarning 1s linear infinite;
-                animation: blinkWarning 1s linear infinite;
-            }</style></head>
-	<body>
-		<script type="text/javascript">
-			document.write("<form name=\"cambiacolor\">");
-			document.write("<b>Selecciona un color para el fondo de página:</b><br>");
-			document.write("<select name=\"color\">");
-			document.write("<option value=\"red\">Rojo</option>");
-			document.write("<option value=\"blue\">Azul</option>");
-			document.write("<option value=\"yellow\">Amarillo</option>");
-			document.write("<option value=\"green\">Verde</option>");
-			document.write("</select>"); 
-			document.write("<input type=\"button\" value=\"Modifica el color\" onclick=\"document.bgColor = document.cambiacolor.color.value\">");
-			document.write("</form>");
-		</script><form name="cambiacolor"><b>Selecciona un color para el fondo de página:</b><br><select name="color"><option value="red">Rojo</option><option value="blue">Azul</option><option value="yellow">Amarillo</option><option value="green">Verde</option></select><input type="button" value="Modifica el color" onclick="document.bgColor = document.cambiacolor.color.value"></form>
+    <title>Demo: Objeto document</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-</body><style class="stylus">:root {
-  --custom-thumb-color: rgba(79, 140, 201, .7);
-  --custom-track-color: rgba(0, 0, 0, 0);
-  --custom-width: auto;
-  --custom-thumb-color-hover: rgb(79, 140, 201);
-  --custom-track-color-hover: rgba(0, 0, 0, 0);
-  --webkit-scrollbar-width-height: 6px;
-  --webkit-scrollbar-border-radius: 0px;
-  --workaround-gh-scrollbars: 0;
-}
-*:not(select) {
-  scrollbar-color: var(--custom-thumb-color) var(--custom-track-color) !important;
-  scrollbar-width: var(--custom-width) !important;
-}
-/* Chrome and derivatives*/
-::-webkit-scrollbar {
-  max-width: var(--webkit-scrollbar-width-height) !important;
-  max-height: var(--webkit-scrollbar-width-height) !important;
-  background: var(--custom-track-color) !important;
-}
-::-webkit-scrollbar-corner,
-::-webkit-scrollbar-track,
-::-webkit-scrollbar-track-piece {
-  background: var(--custom-track-color) !important;
-}
-::-webkit-scrollbar-thumb {
-  background: var(--custom-thumb-color) !important;
-  border-radius: var(--webkit-scrollbar-border-radius) !important;
-}
-::-webkit-scrollbar-corner:hover,
-::-webkit-scrollbar-track:hover,
-::-webkit-scrollbar-track-piece:hover {
-  background: var(--custom-track-color-hover) !important;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--custom-thumb-color-hover) !important;
-}</style></html>
+    <link rel="stylesheet" href="demos.css">
+</head>
+<body>
+
+<!-- Builds a color selector and changes the page background with the legacy document.bgColor property. -->
+
+<script type="text/javascript">
+        document.write("<form name=\"cambiacolor\">");
+    </script>
+    <form name="cambiacolor">
+        <b>Selecciona un color para el fondo de página:</b><br>
+        <select name="color">
+            <option value="red">Rojo</option>
+            <option value="blue">Azul</option>
+            <option value="yellow">Amarillo</option>
+            <option value="green">Verde</option>
+        </select>
+        <input type="button" value="Modifica el color" onclick="document.bgColor = document.cambiacolor.color.value">
+    </form>
+
+</body>
+</html>

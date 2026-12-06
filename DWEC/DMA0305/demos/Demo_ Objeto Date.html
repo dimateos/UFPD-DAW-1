@@ -1,77 +1,22 @@
 <!DOCTYPE html>
 <!-- saved from url=(0096)https://aulavirtual-fpdrioja.larioja.org/pluginfile.php/45780/mod_resource/content/15/index.html -->
 <html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-		<title>Demo: Objeto Date</title>
-		<meta name="viewport" content="width=device-width, initial-scale=1">
-	<style>
-            .flipX video::-webkit-media-text-track-display {
-                transform: matrix(-1, 0, 0, 1, 0, 0) !important;
-            }
-            .flipXY video::-webkit-media-text-track-display {
-                transform: matrix(-1, 0, 0, -1, 0, 0) !important;
-            }
-            .flipXYX video::-webkit-media-text-track-display {
-                transform: matrix(1, 0, 0, -1, 0, 0) !important;
-            }</style><style>
-            @keyframes blinkWarning {
-                0% { color: red; }
-                100% { color: white; }
-            }
-            @-webkit-keyframes blinkWarning {
-                0% { color: red; }
-                100% { color: white; }
-            }
-            .blinkWarning {
-                -webkit-animation: blinkWarning 1s linear infinite;
-                -moz-animation: blinkWarning 1s linear infinite;
-                animation: blinkWarning 1s linear infinite;
-            }</style></head>
-	<body>
-		<script>
-			var fecha_actual = new Date();
-			var fecha_maya = new Date(2012, 11, 21); 
-			alert("La fecha actual es: " + fecha_actual);
-			alert("El calendario Maya termina el: " + fecha_maya);
-			var tiempo_restante = fecha_maya-fecha_actual;
-			alert("Quedan " + tiempo_restante + " milisegundos para que termine el calendario Maya");
-		</script>
-	
+    <title>Demo: Objeto Date</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
+    <link rel="stylesheet" href="demos.css">
+</head>
+<body>
 
-</body><style class="stylus">:root {
-  --custom-thumb-color: rgba(79, 140, 201, .7);
-  --custom-track-color: rgba(0, 0, 0, 0);
-  --custom-width: auto;
-  --custom-thumb-color-hover: rgb(79, 140, 201);
-  --custom-track-color-hover: rgba(0, 0, 0, 0);
-  --webkit-scrollbar-width-height: 6px;
-  --webkit-scrollbar-border-radius: 0px;
-  --workaround-gh-scrollbars: 0;
-}
-*:not(select) {
-  scrollbar-color: var(--custom-thumb-color) var(--custom-track-color) !important;
-  scrollbar-width: var(--custom-width) !important;
-}
-/* Chrome and derivatives*/
-::-webkit-scrollbar {
-  max-width: var(--webkit-scrollbar-width-height) !important;
-  max-height: var(--webkit-scrollbar-width-height) !important;
-  background: var(--custom-track-color) !important;
-}
-::-webkit-scrollbar-corner,
-::-webkit-scrollbar-track,
-::-webkit-scrollbar-track-piece {
-  background: var(--custom-track-color) !important;
-}
-::-webkit-scrollbar-thumb {
-  background: var(--custom-thumb-color) !important;
-  border-radius: var(--webkit-scrollbar-border-radius) !important;
-}
-::-webkit-scrollbar-corner:hover,
-::-webkit-scrollbar-track:hover,
-::-webkit-scrollbar-track-piece:hover {
-  background: var(--custom-track-color-hover) !important;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--custom-thumb-color-hover) !important;
-}</style></html>
+<!-- Shows current date, a chosen date, and their difference in milliseconds. -->
+
+<script>
+        var fecha_actual = new Date();
+        var fecha_maya = new Date(2012, 11, 21);
+        alert("La fecha actual es: " + fecha_actual);
+        alert("El calendario Maya termina el: " + fecha_maya);
+        var tiempo_restante = fecha_maya-fecha_actual;
+        alert("Quedan " + tiempo_restante + " milisegundos para que termine el calendario Maya");
+</script>
+
+</body></html>

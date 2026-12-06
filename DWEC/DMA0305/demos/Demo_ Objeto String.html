@@ -1,78 +1,35 @@
 <!DOCTYPE html>
 <!-- saved from url=(0096)https://aulavirtual-fpdrioja.larioja.org/pluginfile.php/45778/mod_resource/content/15/index.html -->
 <html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-		<title>Demo: Objeto String</title>
-		<meta name="viewport" content="width=device-width, initial-scale=1">
-	<style>
-            .flipX video::-webkit-media-text-track-display {
-                transform: matrix(-1, 0, 0, 1, 0, 0) !important;
-            }
-            .flipXY video::-webkit-media-text-track-display {
-                transform: matrix(-1, 0, 0, -1, 0, 0) !important;
-            }
-            .flipXYX video::-webkit-media-text-track-display {
-                transform: matrix(1, 0, 0, -1, 0, 0) !important;
-            }</style><style>
-            @keyframes blinkWarning {
-                0% { color: red; }
-                100% { color: white; }
-            }
-            @-webkit-keyframes blinkWarning {
-                0% { color: red; }
-                100% { color: white; }
-            }
-            .blinkWarning {
-                -webkit-animation: blinkWarning 1s linear infinite;
-                -moz-animation: blinkWarning 1s linear infinite;
-                animation: blinkWarning 1s linear infinite;
-            }</style></head>
+    <title>Demo: Objeto String</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="demos.css">
+</head>
 <body>
-	<script>
-    	var texto = new String("Prueba de texto ");
-    	document.write("N\xfamero de letras de la cadena de texto: " + texto.length + "<br>")
-    	document.write("Cursiva: " + texto.italics() + "<br>");
-    	document.write("Negrita: " + texto.bold() + "<br>");
-    	document.write("Rojo: " + texto.fontcolor("#FF0000") + "<br>");
-    	document.write("Muy grande: " + texto.fontsize(20) + "<br>");
-    	document.write("Tachado: " + texto.strike() + "<br>");
-	</script>Número de letras de la cadena de texto: 16<br>Cursiva: <i>Prueba de texto </i><br>Negrita: <b>Prueba de texto </b><br>Rojo: <font color="#FF0000">Prueba de texto </font><br>Muy grande: <font size="20">Prueba de texto </font><br>Tachado: <strike>Prueba de texto </strike><br>
+
+<!-- Shows string length and legacy HTML formatting methods; the trailing space counts toward length. -->
+
+<script>
+        var texto = new String("Prueba de texto ");
+        document.write("N\xfamero de letras de la cadena de texto: " + texto.length + "<br>")
+        document.write("Cursiva: " + texto.italics() + "<br>");
+        document.write("Negrita: " + texto.bold() + "<br>");
+        document.write("Rojo: " + texto.fontcolor("#FF0000") + "<br>");
+        document.write("Muy grande: " + texto.fontsize(20) + "<br>");
+        document.write("Tachado: " + texto.strike() + "<br>");
+
+    </script>
+
+    <br><br>
+    <h2>Ejemplo:</h2>
+    Número de letras de la cadena de texto: 16<br>
+    Cursiva: <i>Prueba de texto </i><br>
+    Negrita: <b>Prueba de texto </b><br>
+    Rojo: <font color="#FF0000">Prueba de texto </font><br>
+    Muy grande: <font size="20">Prueba de texto </font><br>
+    Tachado: <strike>Prueba de texto </strike><br>
 
 
 
-</body><style class="stylus">:root {
-  --custom-thumb-color: rgba(79, 140, 201, .7);
-  --custom-track-color: rgba(0, 0, 0, 0);
-  --custom-width: auto;
-  --custom-thumb-color-hover: rgb(79, 140, 201);
-  --custom-track-color-hover: rgba(0, 0, 0, 0);
-  --webkit-scrollbar-width-height: 6px;
-  --webkit-scrollbar-border-radius: 0px;
-  --workaround-gh-scrollbars: 0;
-}
-*:not(select) {
-  scrollbar-color: var(--custom-thumb-color) var(--custom-track-color) !important;
-  scrollbar-width: var(--custom-width) !important;
-}
-/* Chrome and derivatives*/
-::-webkit-scrollbar {
-  max-width: var(--webkit-scrollbar-width-height) !important;
-  max-height: var(--webkit-scrollbar-width-height) !important;
-  background: var(--custom-track-color) !important;
-}
-::-webkit-scrollbar-corner,
-::-webkit-scrollbar-track,
-::-webkit-scrollbar-track-piece {
-  background: var(--custom-track-color) !important;
-}
-::-webkit-scrollbar-thumb {
-  background: var(--custom-thumb-color) !important;
-  border-radius: var(--webkit-scrollbar-border-radius) !important;
-}
-::-webkit-scrollbar-corner:hover,
-::-webkit-scrollbar-track:hover,
-::-webkit-scrollbar-track-piece:hover {
-  background: var(--custom-track-color-hover) !important;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--custom-thumb-color-hover) !important;
-}</style></html>
+</body></html>

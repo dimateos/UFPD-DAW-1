@@ -1,0 +1,63 @@
+/* Shared presentation styles for all demo pages. */
+
+.flipX video::-webkit-media-text-track-display {
+    transform: matrix(-1, 0, 0, 1, 0, 0) !important;
+}
+.flipXY video::-webkit-media-text-track-display {
+    transform: matrix(-1, 0, 0, -1, 0, 0) !important;
+}
+.flipXYX video::-webkit-media-text-track-display {
+    transform: matrix(1, 0, 0, -1, 0, 0) !important;
+}
+
+@keyframes blinkWarning {
+    0% { color: red; }
+    100% { color: white; }
+}
+@-webkit-keyframes blinkWarning {
+    0% { color: red; }
+    100% { color: white; }
+}
+.blinkWarning {
+    -webkit-animation: blinkWarning 1s linear infinite;
+    -moz-animation: blinkWarning 1s linear infinite;
+    animation: blinkWarning 1s linear infinite;
+}
+
+:root {
+    --custom-thumb-color: rgba(79, 140, 201, .7);
+    --custom-track-color: rgba(0, 0, 0, 0);
+    --custom-width: auto;
+    --custom-thumb-color-hover: rgb(79, 140, 201);
+    --custom-track-color-hover: rgba(0, 0, 0, 0);
+    --webkit-scrollbar-width-height: 6px;
+    --webkit-scrollbar-border-radius: 0px;
+    --workaround-gh-scrollbars: 0;
+}
+*:not(select) {
+    scrollbar-color: var(--custom-thumb-color) var(--custom-track-color) !important;
+    scrollbar-width: var(--custom-width) !important;
+}
+/* Chrome and derivatives*/
+::-webkit-scrollbar {
+    max-width: var(--webkit-scrollbar-width-height) !important;
+    max-height: var(--webkit-scrollbar-width-height) !important;
+    background: var(--custom-track-color) !important;
+}
+::-webkit-scrollbar-corner,
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-track-piece {
+    background: var(--custom-track-color) !important;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--custom-thumb-color) !important;
+    border-radius: var(--webkit-scrollbar-border-radius) !important;
+}
+::-webkit-scrollbar-corner:hover,
+::-webkit-scrollbar-track:hover,
+::-webkit-scrollbar-track-piece:hover {
+    background: var(--custom-track-color-hover) !important;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--custom-thumb-color-hover) !important;
+}
